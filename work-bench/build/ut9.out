@@ -1,0 +1,321 @@
+Running main() from googletest-1.14.0/googletest/src/gtest_main.cc
+[==========] Running 11 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from ForensicAnalyzer
+[ RUN      ] ForensicAnalyzer.ModulesThreadsAndException
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-oGEW80/a.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib5.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib5.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50002000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50003000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+../../src/processor/minidump_forensics_unittest.cc:239: Failure
+Expected equality of these values:
+  result.missing_symbol_count
+    Which is: 3
+  2u
+    Which is: 2
+
+[  FAILED  ] ForensicAnalyzer.ModulesThreadsAndException (0 ms)
+[ RUN      ] ForensicAnalyzer.NoExceptionNoGaps
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-4YHSxI/b.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+[       OK ] ForensicAnalyzer.NoExceptionNoGaps (0 ms)
+[ RUN      ] ForensicAnalyzer.UnreadableInput
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-iwstGo/junk.dmp
+2026-12-12 03:56:43: minidump.cc:6113: ERROR: ReadBytes: read 21/32
+2026-12-12 03:56:43: minidump.cc:5704: ERROR: Minidump cannot read header
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+[       OK ] ForensicAnalyzer.UnreadableInput (0 ms)
+[----------] 3 tests from ForensicAnalyzer (1 ms total)
+
+[----------] 8 tests from ForensicRunner
+[ RUN      ] ForensicRunner.CompleteRunWritesOneRecordPerInput
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-p8ti7l/d0.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib2.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib2.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50002000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-p8ti7l/d1.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib2.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib2.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50002000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-p8ti7l/d2.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib2.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib2.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50002000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-p8ti7l/d3.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib2.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib2.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50002000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-p8ti7l/d4.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib2.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib2.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50002000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+[       OK ] ForensicRunner.CompleteRunWritesOneRecordPerInput (20 ms)
+[ RUN      ] ForensicRunner.UnreadableDumpsStillVerify
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-0eqK3u/good.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-0eqK3u/bad.dmp
+2026-12-12 03:56:43: minidump.cc:6113: ERROR: ReadBytes: read 7/32
+2026-12-12 03:56:43: minidump.cc:5704: ERROR: Minidump cannot read header
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+[       OK ] ForensicRunner.UnreadableDumpsStillVerify (5 ms)
+[ RUN      ] ForensicRunner.CancelKeepsVerifiedPrefixAndResumes
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-OgVewx/c0.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-OgVewx/c1.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-OgVewx/c2.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump_forensics.cc:498: ERROR: checkpoint /tmp/minidump-forensics-OgVewx/cp.json does not match this batch; rerun with --restart
+../../src/processor/minidump_forensics_unittest.cc:371: Failure
+Expected equality of these values:
+  second.Run(inputs, nullptr)
+    Which is: 3
+  FORENSIC_RUN_COMPLETE
+    Which is: 0
+
+../../src/processor/minidump_forensics_unittest.cc:372: Failure
+Expected equality of these values:
+  second.verified_count()
+    Which is: 0
+  10u
+    Which is: 10
+
+../../src/processor/minidump_forensics_unittest.cc:374: Failure
+Expected equality of these values:
+  CountOccurrences(final_report, "\n")
+    Which is: 3
+  10
+
+[  FAILED  ] ForensicRunner.CancelKeepsVerifiedPrefixAndResumes (6 ms)
+[ RUN      ] ForensicRunner.PreCancelledRunWritesNothing
+[       OK ] ForensicRunner.PreCancelledRunWritesNothing (2 ms)
+[ RUN      ] ForensicRunner.UnsynchronizedTailIsTruncatedOnResume
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-3f4hrm/t0.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-3f4hrm/t1.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-3f4hrm/t2.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-3f4hrm/t3.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-3f4hrm/t4.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-3f4hrm/t5.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump_forensics.cc:498: ERROR: checkpoint /tmp/minidump-forensics-3f4hrm/cp.json does not match this batch; rerun with --restart
+../../src/processor/minidump_forensics_unittest.cc:434: Failure
+Expected equality of these values:
+  resumed.Run(inputs, nullptr)
+    Which is: 3
+  FORENSIC_RUN_COMPLETE
+    Which is: 0
+
+../../src/processor/minidump_forensics_unittest.cc:435: Failure
+Expected equality of these values:
+  resumed.verified_count()
+    Which is: 0
+  6u
+    Which is: 6
+
+[  FAILED  ] ForensicRunner.UnsynchronizedTailIsTruncatedOnResume (15 ms)
+[ RUN      ] ForensicRunner.TruncationInsidePrefixIsFatal
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-GgrXfP/p0.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-GgrXfP/p1.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-GgrXfP/p2.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-GgrXfP/p3.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump_forensics.cc:498: ERROR: checkpoint /tmp/minidump-forensics-GgrXfP/cp.json does not match this batch; rerun with --restart
+[       OK ] ForensicRunner.TruncationInsidePrefixIsFatal (10 ms)
+[ RUN      ] ForensicRunner.ForeignCheckpointRejected
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-N9wNVw/a0.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-N9wNVw/a1.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-N9wNVw/a2.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump_forensics.cc:498: ERROR: checkpoint /tmp/minidump-forensics-N9wNVw/cp.json does not match this batch; rerun with --restart
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-N9wNVw/b0.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-N9wNVw/b1.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-N9wNVw/b2.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:6477: INFO: GetStream: type 6 not present
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+[       OK ] ForensicRunner.ForeignCheckpointRejected (10 ms)
+[ RUN      ] ForensicRunner.RepeatedResumeIsIdempotent
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-6vrXOI/r0.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-6vrXOI/r1.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-6vrXOI/r2.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-6vrXOI/r3.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-6vrXOI/r4.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-6vrXOI/r5.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump.cc:5601: INFO: Minidump opened minidump /tmp/minidump-forensics-6vrXOI/r6.dmp
+2026-12-12 03:56:43: minidump.cc:5737: INFO: Minidump not byte-swapping minidump
+2026-12-12 03:56:43: minidump.cc:2666: INFO: MinidumpModule could not determine debug_identifier for lib1.so
+2026-12-12 03:56:43: minidump.cc:2577: INFO: MinidumpModule could not determine debug_file for lib1.so
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50000000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:1779: ERROR: MinidumpThread has a memory region problem, 0x50001000+0x0, RVA 0x0x78
+2026-12-12 03:56:43: minidump.cc:5573: INFO: Minidump closing minidump
+2026-12-12 03:56:43: minidump_forensics.cc:498: ERROR: checkpoint /tmp/minidump-forensics-6vrXOI/cp.json does not match this batch; rerun with --restart
+../../src/processor/minidump_forensics_unittest.cc:532: Failure
+Expected equality of these values:
+  two.Run(inputs, nullptr)
+    Which is: 3
+  FORENSIC_RUN_COMPLETE
+    Which is: 0
+
+../../src/processor/minidump_forensics_unittest.cc:533: Failure
+Expected equality of these values:
+  two.verified_count()
+    Which is: 0
+  7u
+    Which is: 7
+
+[  FAILED  ] ForensicRunner.RepeatedResumeIsIdempotent (11 ms)
+[----------] 8 tests from ForensicRunner (82 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 2 test suites ran. (84 ms total)
+[  PASSED  ] 7 tests.
+[  FAILED  ] 4 tests, listed below:
+[  FAILED  ] ForensicAnalyzer.ModulesThreadsAndException
+[  FAILED  ] ForensicRunner.CancelKeepsVerifiedPrefixAndResumes
+[  FAILED  ] ForensicRunner.UnsynchronizedTailIsTruncatedOnResume
+[  FAILED  ] ForensicRunner.RepeatedResumeIsIdempotent
+
+ 4 FAILED TESTS

@@ -182,6 +182,7 @@ noinst_LIBRARIES += src/third_party/libdisasm/libdisasm.a
 bin_PROGRAMS += \
 	src/processor/microdump_stackwalk \
 	src/processor/minidump_dump \
+	src/processor/minidump_forensics \
 	src/processor/minidump_stackwalk
 
 ## Tests (binaries)
@@ -198,6 +199,7 @@ check_PROGRAMS += \
 	src/processor/fast_source_line_resolver_unittest \
 	src/processor/map_serializers_unittest \
 	src/processor/microdump_processor_unittest \
+	src/processor/minidump_forensics_unittest \
 	src/processor/minidump_processor_unittest \
 	src/processor/minidump_unittest \
 	src/processor/static_address_map_unittest \
@@ -347,6 +349,7 @@ src_libbreakpad_a_SOURCES = \
 	src/google_breakpad/processor/microdump.h \
 	src/google_breakpad/processor/microdump_processor.h \
 	src/google_breakpad/processor/minidump.h \
+	src/google_breakpad/processor/minidump_forensics.h \
 	src/google_breakpad/processor/minidump_processor.h \
 	src/google_breakpad/processor/process_result.h \
 	src/google_breakpad/processor/process_state.h \
@@ -392,6 +395,7 @@ src_libbreakpad_a_SOURCES = \
 	src/processor/microdump.cc \
 	src/processor/microdump_processor.cc \
 	src/processor/minidump.cc \
+	src/processor/minidump_forensics.cc \
 	src/processor/minidump_processor.cc \
 	src/processor/module_comparer.cc \
 	src/processor/module_comparer.h \
@@ -1435,6 +1439,39 @@ src_processor_minidump_dump_LDADD = \
 	src/processor/minidump.o \
 	src/processor/pathname_stripper.o \
 	src/processor/proc_maps_linux.o
+
+src_processor_minidump_forensics_SOURCES = \
+	src/processor/minidump_forensics_tool.cc
+src_processor_minidump_forensics_LDADD = \
+	src/common/path_helper.o \
+	src/processor/basic_code_modules.o \
+	src/processor/convert_old_arm64_context.o \
+	src/processor/dump_context.o \
+	src/processor/dump_object.o \
+	src/processor/logging.o \
+	src/processor/minidump.o \
+	src/processor/minidump_forensics.o \
+	src/processor/pathname_stripper.o \
+	src/processor/proc_maps_linux.o
+
+src_processor_minidump_forensics_unittest_SOURCES = \
+	src/common/test_assembler.cc \
+	src/processor/minidump_forensics_unittest.cc \
+	src/processor/synth_minidump.cc
+src_processor_minidump_forensics_unittest_CPPFLAGS = \
+	$(AM_CPPFLAGS) $(TEST_CFLAGS)
+src_processor_minidump_forensics_unittest_LDADD = \
+	src/processor/basic_code_modules.o \
+	src/processor/convert_old_arm64_context.o \
+	src/processor/dump_context.o \
+	src/processor/dump_object.o \
+	src/processor/logging.o \
+	src/processor/minidump.o \
+	src/processor/minidump_forensics.o \
+	src/processor/pathname_stripper.o \
+	src/processor/proc_maps_linux.o \
+	$(TEST_LIBS) \
+	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
 
 src_processor_microdump_stackwalk_SOURCES = \
 	src/processor/microdump_stackwalk.cc

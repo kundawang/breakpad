@@ -1,0 +1,27 @@
+Running main() from gtest_main.cc
+[==========] Running 11 tests from 2 test cases.
+[----------] Global test environment set-up.
+[----------] 3 tests from ForensicAnalyzer
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==722131==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x000000000000 bp 0x7ffc1c296130 sp 0x7ffc1c296118 T0)
+==722131==Hint: pc points to the zero page.
+==722131==The signal is caused by a READ memory access.
+==722131==Hint: address points to the zero page.
+    #0 0x0  (<unknown module>)
+    #1 0x5a880530b5ac in void testing::internal::HandleSehExceptionsInMethodIfSupported<testing::TestCase, void>(testing::TestCase*, void (testing::TestCase::*)(), char const*) (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x935ac) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #2 0x5a88053041e0 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::TestCase, void>(testing::TestCase*, void (testing::TestCase::*)(), char const*) (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x8c1e0) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #3 0x5a88052e00ad in testing::TestCase::Run() (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x680ad) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #4 0x5a88052eb497 in testing::internal::UnitTestImpl::RunAllTests() (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x73497) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #5 0x5a880530be9c in bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x93e9c) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #6 0x5a8805304a9c in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x8ca9c) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #7 0x5a88052e9cda in testing::UnitTest::Run() (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x71cda) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #8 0x5a8805319434 in RUN_ALL_TESTS() (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0xa1434) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #9 0x5a880531941c in main (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0xa141c) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+    #10 0x76759b02a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #11 0x76759b02a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #12 0x5a880528e064 in _start (/home/life666/feedback/uid12/work-bench/build/src/processor/minidump_forensics_unittest+0x16064) (BuildId: fb73a51203bc8a4c3fabf7282597e760be0ccd25)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (<unknown module>) 
+==722131==ABORTING

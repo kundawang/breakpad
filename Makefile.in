@@ -131,11 +131,12 @@ host_triplet = @host@
 # Build as PIC on Linux, for linux_client_unittest_shlib
 @LINUX_HOST_TRUE@am__append_2 = -fPIC
 @LINUX_HOST_TRUE@am__append_3 = -fPIC
-libexec_PROGRAMS = $(am__EXEEXT_11)
+libexec_PROGRAMS = $(am__EXEEXT_12)
 bin_PROGRAMS = $(am__EXEEXT_2) $(am__EXEEXT_3) $(am__EXEEXT_4)
 check_PROGRAMS = src/common/safe_math_unittest$(EXEEXT) \
 	$(am__EXEEXT_5) $(am__EXEEXT_6) $(am__EXEEXT_7) \
-	$(am__EXEEXT_8) $(am__EXEEXT_9) $(am__EXEEXT_10)
+	$(am__EXEEXT_8) $(am__EXEEXT_9) $(am__EXEEXT_10) \
+	$(am__EXEEXT_11)
 noinst_PROGRAMS =
 EXTRA_PROGRAMS = $(am__EXEEXT_1)
 
@@ -154,6 +155,7 @@ EXTRA_PROGRAMS = $(am__EXEEXT_1)
 @DISABLE_PROCESSOR_FALSE@am__append_8 = \
 @DISABLE_PROCESSOR_FALSE@	src/processor/microdump_stackwalk \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_dump \
+@DISABLE_PROCESSOR_FALSE@	src/processor/minidump_forensics \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_stackwalk
 
 @DISABLE_PROCESSOR_FALSE@am__append_9 = \
@@ -169,6 +171,7 @@ EXTRA_PROGRAMS = $(am__EXEEXT_1)
 @DISABLE_PROCESSOR_FALSE@	src/processor/fast_source_line_resolver_unittest \
 @DISABLE_PROCESSOR_FALSE@	src/processor/map_serializers_unittest \
 @DISABLE_PROCESSOR_FALSE@	src/processor/microdump_processor_unittest \
+@DISABLE_PROCESSOR_FALSE@	src/processor/minidump_forensics_unittest \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_processor_unittest \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_unittest \
 @DISABLE_PROCESSOR_FALSE@	src/processor/static_address_map_unittest \
@@ -226,7 +229,10 @@ EXTRA_PROGRAMS = $(am__EXEEXT_1)
 # Various Breakpad tools
 # This includes symbol dumpers and uploaders
 #
-@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@am__append_17 = \
+@DISABLE_TOOLS_FALSE@am__append_17 = \
+@DISABLE_TOOLS_FALSE@	src/common/dumper_unittest
+
+@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@am__append_18 = \
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@	src/tools/linux/core2md/core2md \
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@	src/tools/linux/pid2md/pid2md \
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@	src/tools/linux/dump_syms/dump_syms \
@@ -234,19 +240,19 @@ EXTRA_PROGRAMS = $(am__EXEEXT_1)
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@	src/tools/linux/symupload/minidump_upload \
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@	src/tools/linux/symupload/sym_upload
 
-@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@am__append_18 = \
+@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@am__append_19 = \
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@	src/tools/mac/dump_syms/dump_syms_mac
 
-@DISABLE_TOOLS_FALSE@@HAVE_MEMFD_CREATE_TRUE@@LINUX_HOST_TRUE@am__append_19 = \
+@DISABLE_TOOLS_FALSE@@HAVE_MEMFD_CREATE_TRUE@@LINUX_HOST_TRUE@am__append_20 = \
 @DISABLE_TOOLS_FALSE@@HAVE_MEMFD_CREATE_TRUE@@LINUX_HOST_TRUE@	src/tools/linux/core_handler/core_handler
 
-@DISABLE_TOOLS_FALSE@am__append_20 = src/common/dumper_unittest
-@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@am__append_20 += src/tools/linux/md2core/minidump_2_core_unittest
+@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@am__append_21 = \
+@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@	src/tools/linux/md2core/minidump_2_core_unittest
 
-@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@am__append_21 = \
+@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@am__append_22 = \
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@	src/common/mac/macho_reader_unittest
 
-@LINUX_HOST_TRUE@am__append_22 = \
+@LINUX_HOST_TRUE@am__append_23 = \
 @LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.h \
 @LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.cc \
 @LINUX_HOST_TRUE@	src/common/linux/scoped_tmpfile.h \
@@ -254,27 +260,38 @@ EXTRA_PROGRAMS = $(am__EXEEXT_1)
 @LINUX_HOST_TRUE@	src/processor/disassembler_objdump.h \
 @LINUX_HOST_TRUE@	src/processor/disassembler_objdump.cc
 
-@HAVE_GETCONTEXT_FALSE@am__append_23 = \
+@HAVE_GETCONTEXT_FALSE@am__append_24 = \
 @HAVE_GETCONTEXT_FALSE@	src/common/linux/breakpad_getcontext.S
 
-@HAVE_GETCONTEXT_FALSE@am__append_24 =  \
+@HAVE_GETCONTEXT_FALSE@am__append_25 =  \
 @HAVE_GETCONTEXT_FALSE@	src/common/linux/breakpad_getcontext.S \
 @HAVE_GETCONTEXT_FALSE@	src/common/linux/breakpad_getcontext_unittest.cc
-@ANDROID_HOST_TRUE@am__append_25 = \
+@ANDROID_HOST_TRUE@am__append_26 = \
 @ANDROID_HOST_TRUE@	-llog -lm
 
-@ANDROID_HOST_TRUE@am__append_26 = \
+@ANDROID_HOST_TRUE@am__append_27 = \
 @ANDROID_HOST_TRUE@        -llog
 
-@LINUX_HOST_TRUE@am__append_27 = \
-@LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.o \
-@LINUX_HOST_TRUE@	src/common/linux/scoped_tmpfile.o \
-@LINUX_HOST_TRUE@	src/processor/disassembler_objdump.o
-
 @LINUX_HOST_TRUE@am__append_28 = \
-@LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.o \
-@LINUX_HOST_TRUE@	src/common/linux/scoped_tmpfile.o \
-@LINUX_HOST_TRUE@	src/processor/disassembler_objdump.o
+@LINUX_HOST_TRUE@	src/common/linux/crc32.cc \
+@LINUX_HOST_TRUE@	src/common/linux/dump_symbols.cc \
+@LINUX_HOST_TRUE@	src/common/linux/dump_symbols_unittest.cc \
+@LINUX_HOST_TRUE@	src/common/linux/elf_core_dump.cc \
+@LINUX_HOST_TRUE@	src/common/linux/elf_core_dump_unittest.cc \
+@LINUX_HOST_TRUE@	src/common/linux/elf_symbols_to_module.cc \
+@LINUX_HOST_TRUE@	src/common/linux/elf_symbols_to_module_unittest.cc \
+@LINUX_HOST_TRUE@	src/common/linux/elfutils.cc \
+@LINUX_HOST_TRUE@	src/common/linux/file_id.cc \
+@LINUX_HOST_TRUE@	src/common/linux/file_id_unittest.cc \
+@LINUX_HOST_TRUE@	src/common/linux/linux_libc_support.cc \
+@LINUX_HOST_TRUE@	src/common/linux/memory_mapped_file.cc \
+@LINUX_HOST_TRUE@	src/common/linux/memory_mapped_file_unittest.cc \
+@LINUX_HOST_TRUE@	src/common/linux/safe_readlink.cc \
+@LINUX_HOST_TRUE@	src/common/linux/safe_readlink_unittest.cc \
+@LINUX_HOST_TRUE@	src/common/linux/synth_elf.cc \
+@LINUX_HOST_TRUE@	src/common/linux/synth_elf_unittest.cc \
+@LINUX_HOST_TRUE@	src/common/linux/tests/crash_generator.cc \
+@LINUX_HOST_TRUE@	src/common/linux/tests/crash_generator.h
 
 @LINUX_HOST_TRUE@am__append_29 = \
 @LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.o \
@@ -292,6 +309,16 @@ EXTRA_PROGRAMS = $(am__EXEEXT_1)
 @LINUX_HOST_TRUE@	src/processor/disassembler_objdump.o
 
 @LINUX_HOST_TRUE@am__append_32 = \
+@LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.o \
+@LINUX_HOST_TRUE@	src/common/linux/scoped_tmpfile.o \
+@LINUX_HOST_TRUE@	src/processor/disassembler_objdump.o
+
+@LINUX_HOST_TRUE@am__append_33 = \
+@LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.o \
+@LINUX_HOST_TRUE@	src/common/linux/scoped_tmpfile.o \
+@LINUX_HOST_TRUE@	src/processor/disassembler_objdump.o
+
+@LINUX_HOST_TRUE@am__append_34 = \
 @LINUX_HOST_TRUE@	src/common/linux/scoped_pipe.o \
 @LINUX_HOST_TRUE@	src/common/linux/scoped_tmpfile.o \
 @LINUX_HOST_TRUE@	src/processor/disassembler_objdump.o
@@ -325,6 +352,7 @@ CONFIG_CLEAN_VPATH_FILES =
 @LINUX_HOST_TRUE@	src/client/linux/linux_client_unittest_shlib$(EXEEXT)
 @DISABLE_PROCESSOR_FALSE@am__EXEEXT_2 = src/processor/microdump_stackwalk$(EXEEXT) \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_dump$(EXEEXT) \
+@DISABLE_PROCESSOR_FALSE@	src/processor/minidump_forensics$(EXEEXT) \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_stackwalk$(EXEEXT)
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@am__EXEEXT_3 = src/tools/linux/core2md/core2md$(EXEEXT) \
 @DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@	src/tools/linux/pid2md/pid2md$(EXEEXT) \
@@ -352,6 +380,7 @@ am__installdirs = "$(DESTDIR)$(bindir)" "$(DESTDIR)$(libexecdir)" \
 @DISABLE_PROCESSOR_FALSE@	src/processor/fast_source_line_resolver_unittest$(EXEEXT) \
 @DISABLE_PROCESSOR_FALSE@	src/processor/map_serializers_unittest$(EXEEXT) \
 @DISABLE_PROCESSOR_FALSE@	src/processor/microdump_processor_unittest$(EXEEXT) \
+@DISABLE_PROCESSOR_FALSE@	src/processor/minidump_forensics_unittest$(EXEEXT) \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_processor_unittest$(EXEEXT) \
 @DISABLE_PROCESSOR_FALSE@	src/processor/minidump_unittest$(EXEEXT) \
 @DISABLE_PROCESSOR_FALSE@	src/processor/static_address_map_unittest$(EXEEXT) \
@@ -380,10 +409,11 @@ am__installdirs = "$(DESTDIR)$(bindir)" "$(DESTDIR)$(libexecdir)" \
 @DISABLE_PROCESSOR_FALSE@@SELFTEST_TRUE@am__EXEEXT_7 = src/processor/stackwalker_selftest$(EXEEXT)
 @LINUX_HOST_TRUE@am__EXEEXT_8 = src/client/linux/linux_client_unittest$(EXEEXT) \
 @LINUX_HOST_TRUE@	src/common/linux/google_crashdump_uploader_test$(EXEEXT)
-@DISABLE_TOOLS_FALSE@am__EXEEXT_9 = src/common/dumper_unittest$(EXEEXT)
-@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@am__EXEEXT_9 += src/tools/linux/md2core/minidump_2_core_unittest$(EXEEXT)
-@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@am__EXEEXT_10 = src/common/mac/macho_reader_unittest$(EXEEXT)
-@DISABLE_TOOLS_FALSE@@HAVE_MEMFD_CREATE_TRUE@@LINUX_HOST_TRUE@am__EXEEXT_11 = src/tools/linux/core_handler/core_handler$(EXEEXT)
+@DISABLE_TOOLS_FALSE@am__EXEEXT_9 =  \
+@DISABLE_TOOLS_FALSE@	src/common/dumper_unittest$(EXEEXT)
+@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@am__EXEEXT_10 = src/tools/linux/md2core/minidump_2_core_unittest$(EXEEXT)
+@DISABLE_TOOLS_FALSE@@LINUX_HOST_TRUE@@X86_HOST_TRUE@am__EXEEXT_11 = src/common/mac/macho_reader_unittest$(EXEEXT)
+@DISABLE_TOOLS_FALSE@@HAVE_MEMFD_CREATE_TRUE@@LINUX_HOST_TRUE@am__EXEEXT_12 = src/tools/linux/core_handler/core_handler$(EXEEXT)
 PROGRAMS = $(bin_PROGRAMS) $(libexec_PROGRAMS) $(noinst_PROGRAMS)
 am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
 am__vpath_adj = case $$p in \
@@ -495,6 +525,7 @@ am__src_libbreakpad_a_SOURCES_DIST =  \
 	src/google_breakpad/processor/microdump.h \
 	src/google_breakpad/processor/microdump_processor.h \
 	src/google_breakpad/processor/minidump.h \
+	src/google_breakpad/processor/minidump_forensics.h \
 	src/google_breakpad/processor/minidump_processor.h \
 	src/google_breakpad/processor/process_result.h \
 	src/google_breakpad/processor/process_state.h \
@@ -533,6 +564,7 @@ am__src_libbreakpad_a_SOURCES_DIST =  \
 	src/processor/logging.cc src/processor/map_serializers-inl.h \
 	src/processor/map_serializers.h src/processor/microdump.cc \
 	src/processor/microdump_processor.cc src/processor/minidump.cc \
+	src/processor/minidump_forensics.cc \
 	src/processor/minidump_processor.cc \
 	src/processor/module_comparer.cc \
 	src/processor/module_comparer.h src/processor/module_factory.h \
@@ -616,6 +648,7 @@ am_src_libbreakpad_a_OBJECTS =  \
 	src/processor/microdump.$(OBJEXT) \
 	src/processor/microdump_processor.$(OBJEXT) \
 	src/processor/minidump.$(OBJEXT) \
+	src/processor/minidump_forensics.$(OBJEXT) \
 	src/processor/minidump_processor.$(OBJEXT) \
 	src/processor/module_comparer.$(OBJEXT) \
 	src/processor/module_serializer.$(OBJEXT) \
@@ -767,6 +800,74 @@ src_client_linux_linux_dumper_unittest_helper_LINK = $(CXXLD) \
 	$(CXXFLAGS) \
 	$(src_client_linux_linux_dumper_unittest_helper_LDFLAGS) \
 	$(LDFLAGS) -o $@
+am__src_common_dumper_unittest_SOURCES_DIST =  \
+	src/common/buffered_stream_unittest.cc \
+	src/common/byte_cursor_unittest.cc src/common/convert_UTF.cc \
+	src/common/dwarf_cfi_to_module.cc \
+	src/common/dwarf_cfi_to_module_unittest.cc \
+	src/common/dwarf_cu_to_module.cc \
+	src/common/dwarf_cu_to_module_unittest.cc \
+	src/common/dwarf_line_to_module.cc \
+	src/common/dwarf_line_to_module_unittest.cc \
+	src/common/dwarf_range_list_handler.cc src/common/language.cc \
+	src/common/memory_range_unittest.cc src/common/module.cc \
+	src/common/module_unittest.cc src/common/path_helper.cc \
+	src/common/stabs_reader.cc src/common/stabs_reader_unittest.cc \
+	src/common/stabs_to_module.cc \
+	src/common/stabs_to_module_unittest.cc \
+	src/common/string_conversion.cc \
+	src/common/string_conversion_unittest.cc \
+	src/common/test_assembler.cc src/common/dwarf/bytereader.cc \
+	src/common/dwarf/bytereader.h \
+	src/common/dwarf/bytereader-inl.h \
+	src/common/dwarf/bytereader_unittest.cc \
+	src/common/dwarf/cfi_assembler.cc \
+	src/common/dwarf/cfi_assembler.h \
+	src/common/dwarf/dwarf2diehandler.cc \
+	src/common/dwarf/dwarf2diehandler_unittest.cc \
+	src/common/dwarf/dwarf2reader.cc \
+	src/common/dwarf/dwarf2reader.h src/common/dwarf/elf_reader.cc \
+	src/common/dwarf/elf_reader.h \
+	src/common/dwarf/dwarf2reader_cfi_unittest.cc \
+	src/common/dwarf/dwarf2reader_die_unittest.cc \
+	src/common/dwarf/dwarf2reader_test_common.h \
+	src/common/testdata/func-line-pairing.h \
+	src/common/tests/file_utils.cc src/common/linux/crc32.cc \
+	src/common/linux/dump_symbols.cc \
+	src/common/linux/dump_symbols_unittest.cc \
+	src/common/linux/elf_core_dump.cc \
+	src/common/linux/elf_core_dump_unittest.cc \
+	src/common/linux/elf_symbols_to_module.cc \
+	src/common/linux/elf_symbols_to_module_unittest.cc \
+	src/common/linux/elfutils.cc src/common/linux/file_id.cc \
+	src/common/linux/file_id_unittest.cc \
+	src/common/linux/linux_libc_support.cc \
+	src/common/linux/memory_mapped_file.cc \
+	src/common/linux/memory_mapped_file_unittest.cc \
+	src/common/linux/safe_readlink.cc \
+	src/common/linux/safe_readlink_unittest.cc \
+	src/common/linux/synth_elf.cc \
+	src/common/linux/synth_elf_unittest.cc \
+	src/common/linux/tests/crash_generator.cc \
+	src/common/linux/tests/crash_generator.h
+@LINUX_HOST_TRUE@am__objects_5 = src/common/linux/dumper_unittest-crc32.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-dump_symbols.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-dump_symbols_unittest.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_core_dump.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_core_dump_unittest.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_symbols_to_module.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_symbols_to_module_unittest.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elfutils.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-file_id.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-file_id_unittest.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-linux_libc_support.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-memory_mapped_file.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-memory_mapped_file_unittest.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-safe_readlink.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-safe_readlink_unittest.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-synth_elf.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-synth_elf_unittest.$(OBJEXT) \
+@LINUX_HOST_TRUE@	src/common/linux/tests/dumper_unittest-crash_generator.$(OBJEXT)
 am_src_common_dumper_unittest_OBJECTS =  \
 	src/common/dumper_unittest-buffered_stream_unittest.$(OBJEXT) \
 	src/common/dumper_unittest-byte_cursor_unittest.$(OBJEXT) \
@@ -799,25 +900,8 @@ am_src_common_dumper_unittest_OBJECTS =  \
 	src/common/dwarf/dumper_unittest-elf_reader.$(OBJEXT) \
 	src/common/dwarf/dumper_unittest-dwarf2reader_cfi_unittest.$(OBJEXT) \
 	src/common/dwarf/dumper_unittest-dwarf2reader_die_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-crc32.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-dump_symbols.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-dump_symbols_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_core_dump.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_core_dump_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_symbols_to_module.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elf_symbols_to_module_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-elfutils.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-file_id.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-file_id_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-linux_libc_support.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-memory_mapped_file.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-memory_mapped_file_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-safe_readlink.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-safe_readlink_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-synth_elf.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/dumper_unittest-synth_elf_unittest.$(OBJEXT) \
-@LINUX_HOST_TRUE@	src/common/linux/tests/dumper_unittest-crash_generator.$(OBJEXT) \
-	src/common/tests/dumper_unittest-file_utils.$(OBJEXT)
+	src/common/tests/dumper_unittest-file_utils.$(OBJEXT) \
+	$(am__objects_5)
 src_common_dumper_unittest_OBJECTS =  \
 	$(am_src_common_dumper_unittest_OBJECTS)
 src_common_dumper_unittest_DEPENDENCIES = $(am__DEPENDENCIES_2) \
@@ -980,7 +1064,7 @@ src_processor_exploitability_unittest_DEPENDENCIES =  \
 	src/processor/symbolic_constants_win.o \
 	src/processor/tokenize.o src/third_party/libdisasm/libdisasm.a \
 	$(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1) $(am__append_27)
+	$(am__DEPENDENCIES_1) $(am__append_29)
 am_src_processor_fast_source_line_resolver_unittest_OBJECTS = src/processor/fast_source_line_resolver_unittest-fast_source_line_resolver_unittest.$(OBJEXT)
 src_processor_fast_source_line_resolver_unittest_OBJECTS = $(am_src_processor_fast_source_line_resolver_unittest_OBJECTS)
 src_processor_fast_source_line_resolver_unittest_DEPENDENCIES =  \
@@ -1028,7 +1112,7 @@ src_processor_microdump_processor_unittest_DEPENDENCIES =  \
 	src/processor/stackwalker_sparc.o \
 	src/processor/stackwalker_x86.o src/processor/tokenize.o \
 	$(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1) $(am__append_28)
+	$(am__DEPENDENCIES_1) $(am__append_30)
 am_src_processor_microdump_stackwalk_OBJECTS =  \
 	src/processor/microdump_stackwalk.$(OBJEXT)
 src_processor_microdump_stackwalk_OBJECTS =  \
@@ -1060,7 +1144,7 @@ src_processor_microdump_stackwalk_DEPENDENCIES =  \
 	src/processor/stackwalker_riscv64.o \
 	src/processor/stackwalker_sparc.o \
 	src/processor/stackwalker_x86.o src/processor/tokenize.o \
-	src/third_party/libdisasm/libdisasm.a $(am__append_31)
+	src/third_party/libdisasm/libdisasm.a $(am__append_33)
 am_src_processor_minidump_dump_OBJECTS =  \
 	src/processor/minidump_dump.$(OBJEXT)
 src_processor_minidump_dump_OBJECTS =  \
@@ -1072,6 +1156,32 @@ src_processor_minidump_dump_DEPENDENCIES = src/common/path_helper.o \
 	src/processor/logging.o src/processor/minidump.o \
 	src/processor/pathname_stripper.o \
 	src/processor/proc_maps_linux.o
+am_src_processor_minidump_forensics_OBJECTS =  \
+	src/processor/minidump_forensics_tool.$(OBJEXT)
+src_processor_minidump_forensics_OBJECTS =  \
+	$(am_src_processor_minidump_forensics_OBJECTS)
+src_processor_minidump_forensics_DEPENDENCIES =  \
+	src/common/path_helper.o src/processor/basic_code_modules.o \
+	src/processor/convert_old_arm64_context.o \
+	src/processor/dump_context.o src/processor/dump_object.o \
+	src/processor/logging.o src/processor/minidump.o \
+	src/processor/minidump_forensics.o \
+	src/processor/pathname_stripper.o \
+	src/processor/proc_maps_linux.o
+am_src_processor_minidump_forensics_unittest_OBJECTS = src/common/processor_minidump_forensics_unittest-test_assembler.$(OBJEXT) \
+	src/processor/minidump_forensics_unittest-minidump_forensics_unittest.$(OBJEXT) \
+	src/processor/minidump_forensics_unittest-synth_minidump.$(OBJEXT)
+src_processor_minidump_forensics_unittest_OBJECTS =  \
+	$(am_src_processor_minidump_forensics_unittest_OBJECTS)
+src_processor_minidump_forensics_unittest_DEPENDENCIES =  \
+	src/processor/basic_code_modules.o \
+	src/processor/convert_old_arm64_context.o \
+	src/processor/dump_context.o src/processor/dump_object.o \
+	src/processor/logging.o src/processor/minidump.o \
+	src/processor/minidump_forensics.o \
+	src/processor/pathname_stripper.o \
+	src/processor/proc_maps_linux.o $(am__DEPENDENCIES_2) \
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 am_src_processor_minidump_processor_unittest_OBJECTS = src/processor/minidump_processor_unittest-minidump_processor_unittest.$(OBJEXT)
 src_processor_minidump_processor_unittest_OBJECTS =  \
 	$(am_src_processor_minidump_processor_unittest_OBJECTS)
@@ -1105,7 +1215,7 @@ src_processor_minidump_processor_unittest_DEPENDENCIES =  \
 	src/processor/symbolic_constants_win.o \
 	src/processor/tokenize.o src/third_party/libdisasm/libdisasm.a \
 	$(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1) $(am__append_29)
+	$(am__DEPENDENCIES_1) $(am__append_31)
 am_src_processor_minidump_stackwalk_OBJECTS =  \
 	src/processor/minidump_stackwalk.$(OBJEXT)
 src_processor_minidump_stackwalk_OBJECTS =  \
@@ -1140,7 +1250,7 @@ src_processor_minidump_stackwalk_DEPENDENCIES =  \
 	src/processor/stackwalker_x86.o \
 	src/processor/symbolic_constants_win.o \
 	src/processor/tokenize.o src/third_party/libdisasm/libdisasm.a \
-	$(am__append_32)
+	$(am__append_34)
 am_src_processor_minidump_unittest_OBJECTS = src/common/processor_minidump_unittest-test_assembler.$(OBJEXT) \
 	src/processor/minidump_unittest-minidump_unittest.$(OBJEXT) \
 	src/processor/minidump_unittest-synth_minidump.$(OBJEXT)
@@ -1281,7 +1391,7 @@ src_processor_stackwalker_selftest_DEPENDENCIES =  \
 	src/processor/stackwalker_riscv64.o \
 	src/processor/stackwalker_sparc.o \
 	src/processor/stackwalker_x86.o src/processor/tokenize.o \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) $(am__append_30)
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) $(am__append_32)
 am_src_processor_stackwalker_x86_unittest_OBJECTS = src/common/processor_stackwalker_x86_unittest-test_assembler.$(OBJEXT) \
 	src/processor/stackwalker_x86_unittest-stackwalker_x86_unittest.$(OBJEXT)
 src_processor_stackwalker_x86_unittest_OBJECTS =  \
@@ -1508,6 +1618,7 @@ am__depfiles_remade = src/client/$(DEPDIR)/minidump_file_writer.Po \
 	src/common/$(DEPDIR)/mac_macho_reader_unittest-test_assembler.Po \
 	src/common/$(DEPDIR)/md5.Po \
 	src/common/$(DEPDIR)/path_helper.Po \
+	src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Po \
 	src/common/$(DEPDIR)/processor_minidump_unittest-test_assembler.Po \
 	src/common/$(DEPDIR)/processor_stackwalker_address_list_unittest-test_assembler.Po \
 	src/common/$(DEPDIR)/processor_stackwalker_amd64_unittest-test_assembler.Po \
@@ -1672,6 +1783,10 @@ am__depfiles_remade = src/client/$(DEPDIR)/minidump_file_writer.Po \
 	src/processor/$(DEPDIR)/microdump_stackwalk.Po \
 	src/processor/$(DEPDIR)/minidump.Po \
 	src/processor/$(DEPDIR)/minidump_dump.Po \
+	src/processor/$(DEPDIR)/minidump_forensics.Po \
+	src/processor/$(DEPDIR)/minidump_forensics_tool.Po \
+	src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Po \
+	src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Po \
 	src/processor/$(DEPDIR)/minidump_processor.Po \
 	src/processor/$(DEPDIR)/minidump_processor_unittest-minidump_processor_unittest.Po \
 	src/processor/$(DEPDIR)/minidump_stackwalk.Po \
@@ -1817,6 +1932,8 @@ SOURCES = $(src_client_linux_libbreakpad_client_a_SOURCES) \
 	$(src_processor_microdump_processor_unittest_SOURCES) \
 	$(src_processor_microdump_stackwalk_SOURCES) \
 	$(src_processor_minidump_dump_SOURCES) \
+	$(src_processor_minidump_forensics_SOURCES) \
+	$(src_processor_minidump_forensics_unittest_SOURCES) \
 	$(src_processor_minidump_processor_unittest_SOURCES) \
 	$(src_processor_minidump_stackwalk_SOURCES) \
 	$(src_processor_minidump_unittest_SOURCES) \
@@ -1858,7 +1975,7 @@ DIST_SOURCES =  \
 	$(src_client_linux_linux_client_unittest_SOURCES) \
 	$(am__src_client_linux_linux_client_unittest_shlib_SOURCES_DIST) \
 	$(src_client_linux_linux_dumper_unittest_helper_SOURCES) \
-	$(src_common_dumper_unittest_SOURCES) \
+	$(am__src_common_dumper_unittest_SOURCES_DIST) \
 	$(src_common_dwarf_dwarf2reader_lineinfo_unittest_SOURCES) \
 	$(src_common_dwarf_dwarf2reader_splitfunctions_unittest_SOURCES) \
 	$(src_common_linux_google_crashdump_uploader_test_SOURCES) \
@@ -1879,6 +1996,8 @@ DIST_SOURCES =  \
 	$(src_processor_microdump_processor_unittest_SOURCES) \
 	$(src_processor_microdump_stackwalk_SOURCES) \
 	$(src_processor_minidump_dump_SOURCES) \
+	$(src_processor_minidump_forensics_SOURCES) \
+	$(src_processor_minidump_forensics_unittest_SOURCES) \
 	$(src_processor_minidump_processor_unittest_SOURCES) \
 	$(src_processor_minidump_stackwalk_SOURCES) \
 	$(src_processor_minidump_unittest_SOURCES) \
@@ -2192,7 +2311,7 @@ GMOCK_CFLAGS = @GMOCK_CFLAGS@
 GMOCK_LIBS = @GMOCK_LIBS@
 GTEST_CFLAGS = @GTEST_CFLAGS@
 GTEST_LIBS = @GTEST_LIBS@
-HAVE_CXX17 = @HAVE_CXX17@
+HAVE_CXX20 = @HAVE_CXX20@
 INSTALL = @INSTALL@
 INSTALL_DATA = @INSTALL_DATA@
 INSTALL_PROGRAM = @INSTALL_PROGRAM@
@@ -2397,6 +2516,7 @@ src_libbreakpad_a_SOURCES =  \
 	src/google_breakpad/processor/microdump.h \
 	src/google_breakpad/processor/microdump_processor.h \
 	src/google_breakpad/processor/minidump.h \
+	src/google_breakpad/processor/minidump_forensics.h \
 	src/google_breakpad/processor/minidump_processor.h \
 	src/google_breakpad/processor/process_result.h \
 	src/google_breakpad/processor/process_state.h \
@@ -2435,6 +2555,7 @@ src_libbreakpad_a_SOURCES =  \
 	src/processor/logging.cc src/processor/map_serializers-inl.h \
 	src/processor/map_serializers.h src/processor/microdump.cc \
 	src/processor/microdump_processor.cc src/processor/minidump.cc \
+	src/processor/minidump_forensics.cc \
 	src/processor/minidump_processor.cc \
 	src/processor/module_comparer.cc \
 	src/processor/module_comparer.h src/processor/module_factory.h \
@@ -2492,7 +2613,7 @@ src_libbreakpad_a_SOURCES =  \
 	src/processor/symbolic_constants_win.cc \
 	src/processor/symbolic_constants_win.h \
 	src/processor/tokenize.cc src/processor/tokenize.h \
-	$(am__append_22)
+	$(am__append_23)
 
 # libdisasm 3rd party library
 src_third_party_libdisasm_libdisasm_a_SOURCES = \
@@ -2553,7 +2674,7 @@ src_client_linux_libbreakpad_client_a_SOURCES =  \
 	src/common/linux/guid_creator.h \
 	src/common/linux/linux_libc_support.cc \
 	src/common/linux/memory_mapped_file.cc \
-	src/common/linux/safe_readlink.cc $(am__append_23)
+	src/common/linux/safe_readlink.cc $(am__append_24)
 
 # Client tests
 src_client_linux_linux_dumper_unittest_helper_SOURCES = \
@@ -2593,12 +2714,12 @@ src_client_linux_linux_client_unittest_shlib_SOURCES =  \
 	src/processor/dump_context.cc src/processor/dump_object.cc \
 	src/processor/logging.cc src/processor/minidump.cc \
 	src/processor/pathname_stripper.cc \
-	src/processor/proc_maps_linux.cc $(am__append_24)
+	src/processor/proc_maps_linux.cc $(am__append_25)
 src_client_linux_linux_client_unittest_shlib_CPPFLAGS = \
 	$(AM_CPPFLAGS) $(TEST_CFLAGS)
 
 src_client_linux_linux_client_unittest_shlib_LDFLAGS = -shared \
-	-Wl,-h,linux_client_unittest_shlib $(am__append_25)
+	-Wl,-h,linux_client_unittest_shlib $(am__append_26)
 src_client_linux_linux_client_unittest_shlib_LDADD = \
 	src/client/linux/crash_generation/crash_generation_client.o \
 	src/client/linux/dump_writer_common/thread_info.o \
@@ -2634,7 +2755,7 @@ src_client_linux_linux_client_unittest_SOURCES =
 src_client_linux_linux_client_unittest_LDFLAGS =  \
 	-Wl,-rpath,'$$ORIGIN' \
 	-Wl,--build-id=0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f \
-	$(am__append_26)
+	$(am__append_27)
 src_client_linux_linux_client_unittest_LDADD = \
 	src/client/linux/linux_client_unittest_shlib \
 	$(TEST_LIBS)
@@ -2763,30 +2884,24 @@ src_tools_mac_dump_syms_dump_syms_mac_CXXFLAGS = \
 src_tools_mac_dump_syms_dump_syms_mac_LDADD = \
 	$(RUSTC_DEMANGLE_LIBS)
 
-src_common_dumper_unittest_SOURCES = \
+src_common_dumper_unittest_SOURCES =  \
 	src/common/buffered_stream_unittest.cc \
-	src/common/byte_cursor_unittest.cc \
-	src/common/convert_UTF.cc \
+	src/common/byte_cursor_unittest.cc src/common/convert_UTF.cc \
 	src/common/dwarf_cfi_to_module.cc \
 	src/common/dwarf_cfi_to_module_unittest.cc \
 	src/common/dwarf_cu_to_module.cc \
 	src/common/dwarf_cu_to_module_unittest.cc \
 	src/common/dwarf_line_to_module.cc \
 	src/common/dwarf_line_to_module_unittest.cc \
-	src/common/dwarf_range_list_handler.cc \
-	src/common/language.cc \
-	src/common/memory_range_unittest.cc \
-	src/common/module.cc \
-	src/common/module_unittest.cc \
-	src/common/path_helper.cc \
-	src/common/stabs_reader.cc \
-	src/common/stabs_reader_unittest.cc \
+	src/common/dwarf_range_list_handler.cc src/common/language.cc \
+	src/common/memory_range_unittest.cc src/common/module.cc \
+	src/common/module_unittest.cc src/common/path_helper.cc \
+	src/common/stabs_reader.cc src/common/stabs_reader_unittest.cc \
 	src/common/stabs_to_module.cc \
 	src/common/stabs_to_module_unittest.cc \
 	src/common/string_conversion.cc \
 	src/common/string_conversion_unittest.cc \
-	src/common/test_assembler.cc \
-	src/common/dwarf/bytereader.cc \
+	src/common/test_assembler.cc src/common/dwarf/bytereader.cc \
 	src/common/dwarf/bytereader.h \
 	src/common/dwarf/bytereader-inl.h \
 	src/common/dwarf/bytereader_unittest.cc \
@@ -2795,34 +2910,13 @@ src_common_dumper_unittest_SOURCES = \
 	src/common/dwarf/dwarf2diehandler.cc \
 	src/common/dwarf/dwarf2diehandler_unittest.cc \
 	src/common/dwarf/dwarf2reader.cc \
-	src/common/dwarf/dwarf2reader.h \
-	src/common/dwarf/elf_reader.cc \
+	src/common/dwarf/dwarf2reader.h src/common/dwarf/elf_reader.cc \
 	src/common/dwarf/elf_reader.h \
 	src/common/dwarf/dwarf2reader_cfi_unittest.cc \
 	src/common/dwarf/dwarf2reader_die_unittest.cc \
 	src/common/dwarf/dwarf2reader_test_common.h \
-	src/common/linux/crc32.cc \
-	src/common/linux/dump_symbols.cc \
-	src/common/linux/dump_symbols_unittest.cc \
-	src/common/linux/elf_core_dump.cc \
-	src/common/linux/elf_core_dump_unittest.cc \
-	src/common/linux/elf_symbols_to_module.cc \
-	src/common/linux/elf_symbols_to_module_unittest.cc \
-	src/common/linux/elfutils.cc \
-	src/common/linux/file_id.cc \
-	src/common/linux/file_id_unittest.cc \
-	src/common/linux/linux_libc_support.cc \
-	src/common/linux/memory_mapped_file.cc \
-	src/common/linux/memory_mapped_file_unittest.cc \
-	src/common/linux/safe_readlink.cc \
-	src/common/linux/safe_readlink_unittest.cc \
-	src/common/linux/synth_elf.cc \
-	src/common/linux/synth_elf_unittest.cc \
-	src/common/linux/tests/crash_generator.cc \
-	src/common/linux/tests/crash_generator.h \
 	src/common/testdata/func-line-pairing.h \
-	src/common/tests/file_utils.cc
-
+	src/common/tests/file_utils.cc $(am__append_28)
 src_common_dumper_unittest_CPPFLAGS = \
 	$(AM_CPPFLAGS) $(TEST_CFLAGS) \
 	$(RUSTC_DEMANGLE_CFLAGS) \
@@ -2976,7 +3070,7 @@ src_processor_exploitability_unittest_LDADD =  \
 	src/processor/symbolic_constants_win.o \
 	src/processor/tokenize.o src/third_party/libdisasm/libdisasm.a \
 	$(TEST_LIBS) $(PTHREAD_CFLAGS) $(PTHREAD_LIBS) \
-	$(am__append_27)
+	$(am__append_29)
 src_common_linux_scoped_pipe_unittest_SOURCES = \
 	src/common/linux/scoped_pipe_unittest.cc
 
@@ -3091,7 +3185,7 @@ src_processor_microdump_processor_unittest_LDADD =  \
 	src/processor/stackwalker_sparc.o \
 	src/processor/stackwalker_x86.o src/processor/tokenize.o \
 	$(TEST_LIBS) $(PTHREAD_CFLAGS) $(PTHREAD_LIBS) \
-	$(am__append_28)
+	$(am__append_30)
 src_processor_minidump_processor_unittest_SOURCES = \
 	src/processor/minidump_processor_unittest.cc
 
@@ -3128,7 +3222,7 @@ src_processor_minidump_processor_unittest_LDADD =  \
 	src/processor/symbolic_constants_win.o \
 	src/processor/tokenize.o src/third_party/libdisasm/libdisasm.a \
 	$(TEST_LIBS) $(PTHREAD_CFLAGS) $(PTHREAD_LIBS) \
-	$(am__append_29)
+	$(am__append_31)
 src_processor_minidump_unittest_SOURCES = \
 	src/common/test_assembler.cc \
 	src/processor/minidump_unittest.cc \
@@ -3285,7 +3379,7 @@ src_processor_stackwalker_selftest_LDADD =  \
 	src/processor/stackwalker_riscv64.o \
 	src/processor/stackwalker_sparc.o \
 	src/processor/stackwalker_x86.o src/processor/tokenize.o \
-	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS) $(am__append_30)
+	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS) $(am__append_32)
 src_processor_stackwalker_amd64_unittest_SOURCES = \
 	src/common/test_assembler.cc \
 	src/processor/stackwalker_amd64_unittest.cc
@@ -3462,6 +3556,42 @@ src_processor_minidump_dump_LDADD = \
 	src/processor/pathname_stripper.o \
 	src/processor/proc_maps_linux.o
 
+src_processor_minidump_forensics_SOURCES = \
+	src/processor/minidump_forensics_tool.cc
+
+src_processor_minidump_forensics_LDADD = \
+	src/common/path_helper.o \
+	src/processor/basic_code_modules.o \
+	src/processor/convert_old_arm64_context.o \
+	src/processor/dump_context.o \
+	src/processor/dump_object.o \
+	src/processor/logging.o \
+	src/processor/minidump.o \
+	src/processor/minidump_forensics.o \
+	src/processor/pathname_stripper.o \
+	src/processor/proc_maps_linux.o
+
+src_processor_minidump_forensics_unittest_SOURCES = \
+	src/common/test_assembler.cc \
+	src/processor/minidump_forensics_unittest.cc \
+	src/processor/synth_minidump.cc
+
+src_processor_minidump_forensics_unittest_CPPFLAGS = \
+	$(AM_CPPFLAGS) $(TEST_CFLAGS)
+
+src_processor_minidump_forensics_unittest_LDADD = \
+	src/processor/basic_code_modules.o \
+	src/processor/convert_old_arm64_context.o \
+	src/processor/dump_context.o \
+	src/processor/dump_object.o \
+	src/processor/logging.o \
+	src/processor/minidump.o \
+	src/processor/minidump_forensics.o \
+	src/processor/pathname_stripper.o \
+	src/processor/proc_maps_linux.o \
+	$(TEST_LIBS) \
+	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
+
 src_processor_microdump_stackwalk_SOURCES = \
 	src/processor/microdump_stackwalk.cc
 
@@ -3492,7 +3622,7 @@ src_processor_microdump_stackwalk_LDADD = src/common/path_helper.o \
 	src/processor/stackwalker_riscv64.o \
 	src/processor/stackwalker_sparc.o \
 	src/processor/stackwalker_x86.o src/processor/tokenize.o \
-	src/third_party/libdisasm/libdisasm.a $(am__append_31)
+	src/third_party/libdisasm/libdisasm.a $(am__append_33)
 src_processor_minidump_stackwalk_SOURCES = \
 	src/processor/minidump_stackwalk.cc
 
@@ -3526,7 +3656,7 @@ src_processor_minidump_stackwalk_LDADD = src/common/path_helper.o \
 	src/processor/stackwalker_x86.o \
 	src/processor/symbolic_constants_win.o \
 	src/processor/tokenize.o src/third_party/libdisasm/libdisasm.a \
-	$(am__append_32)
+	$(am__append_34)
 EXTRA_DIST = \
 	$(SCRIPTS) \
 	src/client/linux/data/linux-gate-amd.sym \
@@ -4152,6 +4282,9 @@ src/processor/microdump_processor.$(OBJEXT):  \
 	src/processor/$(DEPDIR)/$(am__dirstamp)
 src/processor/minidump.$(OBJEXT): src/processor/$(am__dirstamp) \
 	src/processor/$(DEPDIR)/$(am__dirstamp)
+src/processor/minidump_forensics.$(OBJEXT):  \
+	src/processor/$(am__dirstamp) \
+	src/processor/$(DEPDIR)/$(am__dirstamp)
 src/processor/minidump_processor.$(OBJEXT):  \
 	src/processor/$(am__dirstamp) \
 	src/processor/$(DEPDIR)/$(am__dirstamp)
@@ -4545,6 +4678,9 @@ src/common/dwarf/dumper_unittest-dwarf2reader_cfi_unittest.$(OBJEXT):  \
 src/common/dwarf/dumper_unittest-dwarf2reader_die_unittest.$(OBJEXT):  \
 	src/common/dwarf/$(am__dirstamp) \
 	src/common/dwarf/$(DEPDIR)/$(am__dirstamp)
+src/common/tests/dumper_unittest-file_utils.$(OBJEXT):  \
+	src/common/tests/$(am__dirstamp) \
+	src/common/tests/$(DEPDIR)/$(am__dirstamp)
 src/common/linux/dumper_unittest-crc32.$(OBJEXT):  \
 	src/common/linux/$(am__dirstamp) \
 	src/common/linux/$(DEPDIR)/$(am__dirstamp)
@@ -4599,9 +4735,6 @@ src/common/linux/dumper_unittest-synth_elf_unittest.$(OBJEXT):  \
 src/common/linux/tests/dumper_unittest-crash_generator.$(OBJEXT):  \
 	src/common/linux/tests/$(am__dirstamp) \
 	src/common/linux/tests/$(DEPDIR)/$(am__dirstamp)
-src/common/tests/dumper_unittest-file_utils.$(OBJEXT):  \
-	src/common/tests/$(am__dirstamp) \
-	src/common/tests/$(DEPDIR)/$(am__dirstamp)
 
 src/common/dumper_unittest$(EXEEXT): $(src_common_dumper_unittest_OBJECTS) $(src_common_dumper_unittest_DEPENDENCIES) $(EXTRA_src_common_dumper_unittest_DEPENDENCIES) src/common/$(am__dirstamp)
 	@rm -f src/common/dumper_unittest$(EXEEXT)
@@ -4826,6 +4959,26 @@ src/processor/minidump_dump.$(OBJEXT): src/processor/$(am__dirstamp) \
 src/processor/minidump_dump$(EXEEXT): $(src_processor_minidump_dump_OBJECTS) $(src_processor_minidump_dump_DEPENDENCIES) $(EXTRA_src_processor_minidump_dump_DEPENDENCIES) src/processor/$(am__dirstamp)
 	@rm -f src/processor/minidump_dump$(EXEEXT)
 	$(AM_V_CXXLD)$(CXXLINK) $(src_processor_minidump_dump_OBJECTS) $(src_processor_minidump_dump_LDADD) $(LIBS)
+src/processor/minidump_forensics_tool.$(OBJEXT):  \
+	src/processor/$(am__dirstamp) \
+	src/processor/$(DEPDIR)/$(am__dirstamp)
+
+src/processor/minidump_forensics$(EXEEXT): $(src_processor_minidump_forensics_OBJECTS) $(src_processor_minidump_forensics_DEPENDENCIES) $(EXTRA_src_processor_minidump_forensics_DEPENDENCIES) src/processor/$(am__dirstamp)
+	@rm -f src/processor/minidump_forensics$(EXEEXT)
+	$(AM_V_CXXLD)$(CXXLINK) $(src_processor_minidump_forensics_OBJECTS) $(src_processor_minidump_forensics_LDADD) $(LIBS)
+src/common/processor_minidump_forensics_unittest-test_assembler.$(OBJEXT):  \
+	src/common/$(am__dirstamp) \
+	src/common/$(DEPDIR)/$(am__dirstamp)
+src/processor/minidump_forensics_unittest-minidump_forensics_unittest.$(OBJEXT):  \
+	src/processor/$(am__dirstamp) \
+	src/processor/$(DEPDIR)/$(am__dirstamp)
+src/processor/minidump_forensics_unittest-synth_minidump.$(OBJEXT):  \
+	src/processor/$(am__dirstamp) \
+	src/processor/$(DEPDIR)/$(am__dirstamp)
+
+src/processor/minidump_forensics_unittest$(EXEEXT): $(src_processor_minidump_forensics_unittest_OBJECTS) $(src_processor_minidump_forensics_unittest_DEPENDENCIES) $(EXTRA_src_processor_minidump_forensics_unittest_DEPENDENCIES) src/processor/$(am__dirstamp)
+	@rm -f src/processor/minidump_forensics_unittest$(EXEEXT)
+	$(AM_V_CXXLD)$(CXXLINK) $(src_processor_minidump_forensics_unittest_OBJECTS) $(src_processor_minidump_forensics_unittest_LDADD) $(LIBS)
 src/processor/minidump_processor_unittest-minidump_processor_unittest.$(OBJEXT):  \
 	src/processor/$(am__dirstamp) \
 	src/processor/$(DEPDIR)/$(am__dirstamp)
@@ -5375,6 +5528,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/common/$(DEPDIR)/mac_macho_reader_unittest-test_assembler.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/common/$(DEPDIR)/md5.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/common/$(DEPDIR)/path_helper.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/common/$(DEPDIR)/processor_minidump_unittest-test_assembler.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/common/$(DEPDIR)/processor_stackwalker_address_list_unittest-test_assembler.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/common/$(DEPDIR)/processor_stackwalker_amd64_unittest-test_assembler.Po@am__quote@ # am--include-marker
@@ -5539,6 +5693,10 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/microdump_stackwalk.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_dump.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_forensics.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_forensics_tool.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_processor.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_processor_unittest-minidump_processor_unittest.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/processor/$(DEPDIR)/minidump_stackwalk.Po@am__quote@ # am--include-marker
@@ -6613,6 +6771,20 @@ src/common/dwarf/dumper_unittest-dwarf2reader_die_unittest.obj: src/common/dwarf
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/dwarf/dumper_unittest-dwarf2reader_die_unittest.obj `if test -f 'src/common/dwarf/dwarf2reader_die_unittest.cc'; then $(CYGPATH_W) 'src/common/dwarf/dwarf2reader_die_unittest.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/dwarf/dwarf2reader_die_unittest.cc'; fi`
 
+src/common/tests/dumper_unittest-file_utils.o: src/common/tests/file_utils.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/tests/dumper_unittest-file_utils.o -MD -MP -MF src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo -c -o src/common/tests/dumper_unittest-file_utils.o `test -f 'src/common/tests/file_utils.cc' || echo '$(srcdir)/'`src/common/tests/file_utils.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/common/tests/file_utils.cc' object='src/common/tests/dumper_unittest-file_utils.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/tests/dumper_unittest-file_utils.o `test -f 'src/common/tests/file_utils.cc' || echo '$(srcdir)/'`src/common/tests/file_utils.cc
+
+src/common/tests/dumper_unittest-file_utils.obj: src/common/tests/file_utils.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/tests/dumper_unittest-file_utils.obj -MD -MP -MF src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo -c -o src/common/tests/dumper_unittest-file_utils.obj `if test -f 'src/common/tests/file_utils.cc'; then $(CYGPATH_W) 'src/common/tests/file_utils.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/tests/file_utils.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/common/tests/file_utils.cc' object='src/common/tests/dumper_unittest-file_utils.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/tests/dumper_unittest-file_utils.obj `if test -f 'src/common/tests/file_utils.cc'; then $(CYGPATH_W) 'src/common/tests/file_utils.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/tests/file_utils.cc'; fi`
+
 src/common/linux/dumper_unittest-crc32.o: src/common/linux/crc32.cc
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/linux/dumper_unittest-crc32.o -MD -MP -MF src/common/linux/$(DEPDIR)/dumper_unittest-crc32.Tpo -c -o src/common/linux/dumper_unittest-crc32.o `test -f 'src/common/linux/crc32.cc' || echo '$(srcdir)/'`src/common/linux/crc32.cc
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/common/linux/$(DEPDIR)/dumper_unittest-crc32.Tpo src/common/linux/$(DEPDIR)/dumper_unittest-crc32.Po
@@ -6864,20 +7036,6 @@ src/common/linux/tests/dumper_unittest-crash_generator.obj: src/common/linux/tes
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/common/linux/tests/crash_generator.cc' object='src/common/linux/tests/dumper_unittest-crash_generator.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/linux/tests/dumper_unittest-crash_generator.obj `if test -f 'src/common/linux/tests/crash_generator.cc'; then $(CYGPATH_W) 'src/common/linux/tests/crash_generator.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/linux/tests/crash_generator.cc'; fi`
-
-src/common/tests/dumper_unittest-file_utils.o: src/common/tests/file_utils.cc
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/tests/dumper_unittest-file_utils.o -MD -MP -MF src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo -c -o src/common/tests/dumper_unittest-file_utils.o `test -f 'src/common/tests/file_utils.cc' || echo '$(srcdir)/'`src/common/tests/file_utils.cc
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Po
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/common/tests/file_utils.cc' object='src/common/tests/dumper_unittest-file_utils.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/tests/dumper_unittest-file_utils.o `test -f 'src/common/tests/file_utils.cc' || echo '$(srcdir)/'`src/common/tests/file_utils.cc
-
-src/common/tests/dumper_unittest-file_utils.obj: src/common/tests/file_utils.cc
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/tests/dumper_unittest-file_utils.obj -MD -MP -MF src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo -c -o src/common/tests/dumper_unittest-file_utils.obj `if test -f 'src/common/tests/file_utils.cc'; then $(CYGPATH_W) 'src/common/tests/file_utils.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/tests/file_utils.cc'; fi`
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Tpo src/common/tests/$(DEPDIR)/dumper_unittest-file_utils.Po
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/common/tests/file_utils.cc' object='src/common/tests/dumper_unittest-file_utils.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dumper_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/tests/dumper_unittest-file_utils.obj `if test -f 'src/common/tests/file_utils.cc'; then $(CYGPATH_W) 'src/common/tests/file_utils.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/tests/file_utils.cc'; fi`
 
 src/common/dwarf/dwarf2reader_lineinfo_unittest-dwarf2reader_lineinfo_unittest.o: src/common/dwarf/dwarf2reader_lineinfo_unittest.cc
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_common_dwarf_dwarf2reader_lineinfo_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/dwarf/dwarf2reader_lineinfo_unittest-dwarf2reader_lineinfo_unittest.o -MD -MP -MF src/common/dwarf/$(DEPDIR)/dwarf2reader_lineinfo_unittest-dwarf2reader_lineinfo_unittest.Tpo -c -o src/common/dwarf/dwarf2reader_lineinfo_unittest-dwarf2reader_lineinfo_unittest.o `test -f 'src/common/dwarf/dwarf2reader_lineinfo_unittest.cc' || echo '$(srcdir)/'`src/common/dwarf/dwarf2reader_lineinfo_unittest.cc
@@ -7452,6 +7610,48 @@ src/processor/microdump_processor_unittest-microdump_processor_unittest.obj: src
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/processor/microdump_processor_unittest.cc' object='src/processor/microdump_processor_unittest-microdump_processor_unittest.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_microdump_processor_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/processor/microdump_processor_unittest-microdump_processor_unittest.obj `if test -f 'src/processor/microdump_processor_unittest.cc'; then $(CYGPATH_W) 'src/processor/microdump_processor_unittest.cc'; else $(CYGPATH_W) '$(srcdir)/src/processor/microdump_processor_unittest.cc'; fi`
+
+src/common/processor_minidump_forensics_unittest-test_assembler.o: src/common/test_assembler.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/processor_minidump_forensics_unittest-test_assembler.o -MD -MP -MF src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Tpo -c -o src/common/processor_minidump_forensics_unittest-test_assembler.o `test -f 'src/common/test_assembler.cc' || echo '$(srcdir)/'`src/common/test_assembler.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Tpo src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/common/test_assembler.cc' object='src/common/processor_minidump_forensics_unittest-test_assembler.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/processor_minidump_forensics_unittest-test_assembler.o `test -f 'src/common/test_assembler.cc' || echo '$(srcdir)/'`src/common/test_assembler.cc
+
+src/common/processor_minidump_forensics_unittest-test_assembler.obj: src/common/test_assembler.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/common/processor_minidump_forensics_unittest-test_assembler.obj -MD -MP -MF src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Tpo -c -o src/common/processor_minidump_forensics_unittest-test_assembler.obj `if test -f 'src/common/test_assembler.cc'; then $(CYGPATH_W) 'src/common/test_assembler.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/test_assembler.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Tpo src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/common/test_assembler.cc' object='src/common/processor_minidump_forensics_unittest-test_assembler.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/common/processor_minidump_forensics_unittest-test_assembler.obj `if test -f 'src/common/test_assembler.cc'; then $(CYGPATH_W) 'src/common/test_assembler.cc'; else $(CYGPATH_W) '$(srcdir)/src/common/test_assembler.cc'; fi`
+
+src/processor/minidump_forensics_unittest-minidump_forensics_unittest.o: src/processor/minidump_forensics_unittest.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/processor/minidump_forensics_unittest-minidump_forensics_unittest.o -MD -MP -MF src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Tpo -c -o src/processor/minidump_forensics_unittest-minidump_forensics_unittest.o `test -f 'src/processor/minidump_forensics_unittest.cc' || echo '$(srcdir)/'`src/processor/minidump_forensics_unittest.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Tpo src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/processor/minidump_forensics_unittest.cc' object='src/processor/minidump_forensics_unittest-minidump_forensics_unittest.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/processor/minidump_forensics_unittest-minidump_forensics_unittest.o `test -f 'src/processor/minidump_forensics_unittest.cc' || echo '$(srcdir)/'`src/processor/minidump_forensics_unittest.cc
+
+src/processor/minidump_forensics_unittest-minidump_forensics_unittest.obj: src/processor/minidump_forensics_unittest.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/processor/minidump_forensics_unittest-minidump_forensics_unittest.obj -MD -MP -MF src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Tpo -c -o src/processor/minidump_forensics_unittest-minidump_forensics_unittest.obj `if test -f 'src/processor/minidump_forensics_unittest.cc'; then $(CYGPATH_W) 'src/processor/minidump_forensics_unittest.cc'; else $(CYGPATH_W) '$(srcdir)/src/processor/minidump_forensics_unittest.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Tpo src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/processor/minidump_forensics_unittest.cc' object='src/processor/minidump_forensics_unittest-minidump_forensics_unittest.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/processor/minidump_forensics_unittest-minidump_forensics_unittest.obj `if test -f 'src/processor/minidump_forensics_unittest.cc'; then $(CYGPATH_W) 'src/processor/minidump_forensics_unittest.cc'; else $(CYGPATH_W) '$(srcdir)/src/processor/minidump_forensics_unittest.cc'; fi`
+
+src/processor/minidump_forensics_unittest-synth_minidump.o: src/processor/synth_minidump.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/processor/minidump_forensics_unittest-synth_minidump.o -MD -MP -MF src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Tpo -c -o src/processor/minidump_forensics_unittest-synth_minidump.o `test -f 'src/processor/synth_minidump.cc' || echo '$(srcdir)/'`src/processor/synth_minidump.cc
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Tpo src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/processor/synth_minidump.cc' object='src/processor/minidump_forensics_unittest-synth_minidump.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/processor/minidump_forensics_unittest-synth_minidump.o `test -f 'src/processor/synth_minidump.cc' || echo '$(srcdir)/'`src/processor/synth_minidump.cc
+
+src/processor/minidump_forensics_unittest-synth_minidump.obj: src/processor/synth_minidump.cc
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/processor/minidump_forensics_unittest-synth_minidump.obj -MD -MP -MF src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Tpo -c -o src/processor/minidump_forensics_unittest-synth_minidump.obj `if test -f 'src/processor/synth_minidump.cc'; then $(CYGPATH_W) 'src/processor/synth_minidump.cc'; else $(CYGPATH_W) '$(srcdir)/src/processor/synth_minidump.cc'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Tpo src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/processor/synth_minidump.cc' object='src/processor/minidump_forensics_unittest-synth_minidump.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_forensics_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/processor/minidump_forensics_unittest-synth_minidump.obj `if test -f 'src/processor/synth_minidump.cc'; then $(CYGPATH_W) 'src/processor/synth_minidump.cc'; else $(CYGPATH_W) '$(srcdir)/src/processor/synth_minidump.cc'; fi`
 
 src/processor/minidump_processor_unittest-minidump_processor_unittest.o: src/processor/minidump_processor_unittest.cc
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(src_processor_minidump_processor_unittest_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/processor/minidump_processor_unittest-minidump_processor_unittest.o -MD -MP -MF src/processor/$(DEPDIR)/minidump_processor_unittest-minidump_processor_unittest.Tpo -c -o src/processor/minidump_processor_unittest-minidump_processor_unittest.o `test -f 'src/processor/minidump_processor_unittest.cc' || echo '$(srcdir)/'`src/processor/minidump_processor_unittest.cc
@@ -9067,6 +9267,13 @@ src/processor/microdump_processor_unittest.log: src/processor/microdump_processo
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
 	"$$tst" $(AM_TESTS_FD_REDIRECT)
+src/processor/minidump_forensics_unittest.log: src/processor/minidump_forensics_unittest$(EXEEXT)
+	@p='src/processor/minidump_forensics_unittest$(EXEEXT)'; \
+	b='src/processor/minidump_forensics_unittest'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
 src/processor/minidump_processor_unittest.log: src/processor/minidump_processor_unittest$(EXEEXT)
 	@p='src/processor/minidump_processor_unittest$(EXEEXT)'; \
 	b='src/processor/minidump_processor_unittest'; \
@@ -9672,6 +9879,7 @@ distclean: distclean-am
 	-rm -f src/common/$(DEPDIR)/mac_macho_reader_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/md5.Po
 	-rm -f src/common/$(DEPDIR)/path_helper.Po
+	-rm -f src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/processor_minidump_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/processor_stackwalker_address_list_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/processor_stackwalker_amd64_unittest-test_assembler.Po
@@ -9836,6 +10044,10 @@ distclean: distclean-am
 	-rm -f src/processor/$(DEPDIR)/microdump_stackwalk.Po
 	-rm -f src/processor/$(DEPDIR)/minidump.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_dump.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics_tool.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_processor.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_processor_unittest-minidump_processor_unittest.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_stackwalk.Po
@@ -10033,6 +10245,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/common/$(DEPDIR)/mac_macho_reader_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/md5.Po
 	-rm -f src/common/$(DEPDIR)/path_helper.Po
+	-rm -f src/common/$(DEPDIR)/processor_minidump_forensics_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/processor_minidump_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/processor_stackwalker_address_list_unittest-test_assembler.Po
 	-rm -f src/common/$(DEPDIR)/processor_stackwalker_amd64_unittest-test_assembler.Po
@@ -10197,6 +10410,10 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/processor/$(DEPDIR)/microdump_stackwalk.Po
 	-rm -f src/processor/$(DEPDIR)/minidump.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_dump.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics_tool.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics_unittest-minidump_forensics_unittest.Po
+	-rm -f src/processor/$(DEPDIR)/minidump_forensics_unittest-synth_minidump.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_processor.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_processor_unittest-minidump_processor_unittest.Po
 	-rm -f src/processor/$(DEPDIR)/minidump_stackwalk.Po

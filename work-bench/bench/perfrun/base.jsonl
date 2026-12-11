@@ -1,0 +1,1 @@
+{"path":"bench/mixed/real.dmp","status":"ok","os":"linux","cpu":"x86-64","modules":8,"threads":1,"exception":{"thread_id":23526,"code":"0x6"},"missing_count":0,"missing_symbols":[]}
